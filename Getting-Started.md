@@ -33,6 +33,12 @@ To start, we want to write our own class which extends the `WebSocketServer` cla
     }
 
     $server = new ChatServer("0.0.0.0","9000");
+    try {
+        $server->run();
+    }
+    catch (Exception $e) {
+        $server->stdout($e->getMessage());
+    }
 
 At this point, the server will run.  It will accept connections just fine, and will receive data from the client.
 
